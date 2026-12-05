@@ -1,0 +1,17 @@
+{
+  "name": "contentindexer",
+  "owner": {
+    "name": "ContentIndexer",
+    "email": "support@contentindexer.com"
+  },
+  "metadata": {
+    "description": "ContentIndexer plugins for Cursor: let your coding agent watch a video."
+  },
+  "plugins": [
+    {
+      "name": "contentindexer",
+      "source": "contentindexer",
+      "description": "Bug recordings, demos and YouTube talks become screens + transcript Markdown your agent can read. MCP server + watch-video skill."
+    }
+  ]
+}

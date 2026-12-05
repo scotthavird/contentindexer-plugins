@@ -1,4 +1,4 @@
-# ContentIndexer for Claude Code
+# ContentIndexer for Claude Code and Cursor
 
 Your coding agent can't watch video. This plugin lets it: a bug recording, a demo, a design walkthrough or a YouTube
 talk becomes one image per screen, the text on it, what changed, the toasts and error flashes, and what was said, as
@@ -18,6 +18,12 @@ It adds:
 ```
 
 Then run `/mcp`, pick **contentindexer**, choose **Authenticate**, and sign in with Google or GitHub in the browser.
+
+### Cursor
+
+Install **ContentIndexer** from the Cursor Marketplace (https://cursor.com/marketplace). The same folder is a Cursor
+plugin (`.cursor-plugin/plugin.json`, `mcp.json`, the `watch-video` skill). Open Cursor's MCP settings, sign in to the
+ContentIndexer server with Google or GitHub, then ask the agent to watch a video.
 
 ## Use it
 
