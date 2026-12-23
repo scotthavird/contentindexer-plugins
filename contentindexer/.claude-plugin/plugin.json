@@ -1,8 +1,8 @@
 {
   "name": "contentindexer",
   "displayName": "ContentIndexer",
-  "version": "1.0.1",
-  "description": "Let your coding agent watch a video: bug recordings, demos and YouTube talks become screens + transcript Markdown it can read. Adds the ContentIndexer MCP server and a /watch-video skill.",
+  "version": "1.0.2",
+  "description": "Let your coding agent watch a video: bug recordings, demos and recorded talks become screens + transcript Markdown it can read. Adds the ContentIndexer MCP server and a /watch-video skill.",
   "author": {
     "name": "ContentIndexer",
     "url": "https://www.contentindexer.com"
@@ -13,5 +13,5 @@
   "termsOfServiceUrl": "https://www.contentindexer.com/terms",
   "supportUrl": "mailto:support@contentindexer.com",
   "license": "MIT",
-  "keywords": ["video", "screen-recording", "bug-report", "transcript", "slides", "youtube", "mcp"]
+  "keywords": ["video", "screen-recording", "bug-report", "transcript", "slides", "mcp"]
 }

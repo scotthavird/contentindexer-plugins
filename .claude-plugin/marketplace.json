@@ -11,7 +11,7 @@
     {
       "name": "contentindexer",
       "source": "./contentindexer",
-      "description": "Bug recordings, demos and YouTube talks become screens + transcript Markdown your agent can read. MCP server + /watch-video skill.",
+      "description": "Bug recordings, demos and recorded talks become screens + transcript Markdown your agent can read. MCP server + /watch-video skill.",
       "category": "productivity",
       "homepage": "https://www.contentindexer.com/docs/coding-agents"
     }

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.contentindexer/mcp",
   "title": "ContentIndexer: let your coding agent watch a video",
-  "description": "Turn bug recordings, demos and YouTube talks into screens + transcript Markdown an agent can read.",
-  "version": "2.0.0",
+  "description": "Turn bug recordings, demos and recorded talks into screens + transcript Markdown an agent can read.",
+  "version": "2.0.1",
   "websiteUrl": "https://www.contentindexer.com/docs/coding-agents",
   "remotes": [
     {

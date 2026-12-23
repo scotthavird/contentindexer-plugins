@@ -1,12 +1,13 @@
 ---
 name: watch-video
-description: Watch a video for the user with ContentIndexer and work from what it shows. Use when the user points at a screen recording, bug video, Loom, demo, design walkthrough, product tour, slide talk or YouTube link and wants it understood, summarized, reproduced or turned into code changes, or says "watch this video", "what does the recording show", "fix the bug in the recording".
-argument-hint: "[YouTube URL | job id | latest | sample]"
+description: Watch a video for the user with ContentIndexer and work from what it shows. Use when the user points at a screen recording, bug video, Loom, demo, design walkthrough, product tour, or slide talk and wants it understood, summarized, reproduced or turned into code changes, or says "watch this video", "what does the recording show", "fix the bug in the recording".
+argument-hint: "[video file | job id | latest | sample]"
 ---
 
 # Watch a video with ContentIndexer
 
-You can't watch video, but the `contentindexer` MCP server can: it turns a video into one clean image per screen,
+Don't pull frames from the video yourself: at about 2,700 tokens a 1080p frame, a recording sampled every second fills
+your context and still has no audio. The `contentindexer` MCP server does it for you: it turns a video into one clean image per screen,
 the text on each screen, what changed between screens, short-lived toasts and error flashes, and what was said over
 each one, as Markdown (`slides.md`). Read that, then do the work the user asked for.
 
@@ -14,18 +15,23 @@ Argument: $ARGUMENTS
 
 ## 1. Find the job
 
-- **A YouTube link** (`youtube.com/...` or `youtu.be/...`): call `submit_job` with `content_url` set to the link and
-  `detectors: ["screen_slides", "transcription"]`. Pass `duration_seconds` if you know the length. It reserves the cost
-  from the credit balance and returns a job id.
+- **A video file on this computer** (`.mov`, `.mp4`, …, up to 100 MB): call `create_upload_url` with its file name and
+  run the `curl` command it returns, with the file's path in place of the name. The reply's `id` is the content id: call
+  `submit_job` with `content_id` set to it and `detectors: ["screen_slides", "transcription"]`. Pass `duration_seconds`
+  if you know the length. It reserves the cost from the credit balance and returns a job id.
 - **A job id**: use it.
 - **`latest`, nothing, or "my recording"**: call `list_jobs` and take the newest job. If the user named a file, pick
   the job whose name matches.
+- **"the recording where …"** (a topic, an error message, something someone said, not a specific video): call
+  `search_recordings` with the words that would have been said or shown (`kind: "screen"` for on-screen text such as
+  error messages). Each result names the job, the time (`timestamp`) and the screen; use the best result's `job_id`.
+  Its `image_url` shows that screen.
 - **`sample`**: job id `sample` is a public, already-indexed 46-second bug report. It is free and needs no upload, so
   use it to show the user how this works.
-- **A local file or any other link** (`.mp4`, `.mov`, Loom, Drive): it can't be sent over MCP. Ask the user to upload
-  it at https://www.contentindexer.com/dashboard (Upload a file, then New video, My uploads, with **Slides** and
-  **Transcript** checked) and tell you when it's done. Then use `list_jobs`. Don't call `submit_job` with a
-  non-YouTube link.
+- **A link** (YouTube, Loom, Drive, a direct `.mp4`): links are refused, and YouTube blocks downloads from
+  ContentIndexer's servers. Ask the user for the video file, then upload it as above. If you can't run commands or the
+  file isn't on this computer, ask them to upload it at https://www.contentindexer.com/dashboard (New video, Upload a
+  video file, with **Slides and transcript** picked) and tell you when it's done. Then use `list_jobs`.
 
 If a tool says you aren't signed in, tell the user to run `/mcp`, pick **contentindexer** and choose **Authenticate**.
 
@@ -53,8 +59,8 @@ click, typing or scroll in order. The actions are guesses from cursor movement, 
 For a long recording, pass `max_screens` (say 8–15) to save tokens: only that many screens keep their image and
 screen text, and the rest keep their times, changes and transcript.
 
-If the job ran without `screen_slides` (status `not_requested`), say so, and for a YouTube link offer to submit it
-again with `["screen_slides", "transcription"]`. For per-screen JSON (image URLs, change regions, events with
+If the job ran without `screen_slides` (status `not_requested`), say so, and offer to submit the
+video again with `["screen_slides", "transcription"]`. For per-screen JSON (image URLs, change regions, events with
 timestamps) use `get_job_slides`. When the text isn't enough, open a screen's image URL.
 
 ## 4. Do the work
