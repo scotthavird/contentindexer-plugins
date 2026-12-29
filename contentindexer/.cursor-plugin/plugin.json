@@ -1,7 +1,7 @@
 {
   "name": "contentindexer",
   "displayName": "ContentIndexer",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Let your coding agent watch a video: bug recordings, demos and recorded talks become screens + transcript Markdown it can read. Adds the ContentIndexer MCP server and a watch-video skill.",
   "author": {
     "name": "ContentIndexer",
@@ -10,7 +10,6 @@
   "homepage": "https://www.contentindexer.com/docs/coding-agents",
   "repository": "https://github.com/scotthavird/contentindexer-plugins",
   "license": "MIT",
-  "logo": "assets/logo.png",
   "keywords": ["video", "screen-recording", "bug-report", "transcript", "slides", "mcp"],
   "category": "integrations",
   "tags": ["video", "mcp", "bug-report", "transcript"],
