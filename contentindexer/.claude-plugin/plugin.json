@@ -1,7 +1,7 @@
 {
   "name": "contentindexer",
   "displayName": "ContentIndexer",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Let your coding agent watch a video: bug recordings, demos and recorded talks become screens + transcript Markdown it can read. Adds the ContentIndexer MCP server and a /watch-video skill.",
   "author": {
     "name": "ContentIndexer",

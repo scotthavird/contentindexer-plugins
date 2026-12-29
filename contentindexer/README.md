@@ -11,47 +11,23 @@ It adds:
   read the slides and transcript;
 - a **`/contentindexer:watch-video`** skill that takes the agent from a recording to a fix.
 
-## Install
+## Set up
 
-```
-/plugin marketplace add scotthavird/contentindexer-plugins
-/plugin install contentindexer@contentindexer
-```
-
-Then run `/mcp`, pick **contentindexer**, choose **Authenticate**, and sign in with Google or GitHub in the browser.
-
-### Cursor
-
-Install **ContentIndexer** from the Cursor Marketplace (https://cursor.com/marketplace). The same folder is a Cursor
-plugin (`.cursor-plugin/plugin.json`, `mcp.json`, the `watch-video` skill). Open Cursor's MCP settings, sign in to the
-ContentIndexer server with Google or GitHub, then ask the agent to watch a video.
+After installing the plugin, open your agent's MCP server list, pick **contentindexer**, and sign in with Google or
+GitHub in the browser. Guide with screenshots for Claude Code, Cursor and other agents:
+https://www.contentindexer.com/docs/coding-agents
 
 ## Use it
 
-```
-/contentindexer:watch-video sample
-```
+Ask `/contentindexer:watch-video` for `sample`: it reads a free, public 46-second bug report, so you can see what the agent gets. Then try your own:
 
-reads a free, public 46-second bug report, so you can see what the agent gets. Then try your own:
-
-- Upload a recording at https://www.contentindexer.com/dashboard (with Slides and Transcript), then run
-  `/contentindexer:watch-video latest`, or just ask: *"Get the slides for my latest ContentIndexer job, then find and
+- Upload a recording at https://www.contentindexer.com/dashboard (with Slides and Transcript), then ask
+  `/contentindexer:watch-video` for `latest`, or just say: *"Get the slides for my latest ContentIndexer job, then find and
   fix the bug the recording shows."*
-- `/contentindexer:watch-video ~/Desktop/bug.mov` uploads a video from your computer (up to 100 MB), indexes it and
-  works from what it shows.
+- Give it a video file on your computer (up to 100 MB): it uploads and indexes the file, then works from what it shows.
 
-Links don't work, YouTube included: YouTube blocks downloads from our servers. Download the video and give the agent the
-file.
-
-## Without the plugin
-
-The MCP server works on its own, in Claude Code, Cursor and any MCP client:
-
-```
-claude mcp add --transport http contentindexer https://mcp.contentindexer.com/mcp
-```
-
-Full guide with screenshots: https://www.contentindexer.com/docs/coding-agents
+Links don't work, YouTube included: YouTube blocks downloads from our servers. Give the agent the video
+file instead.
 
 ## Privacy and cost
 
